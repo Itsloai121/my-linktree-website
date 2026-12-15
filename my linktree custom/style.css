@@ -15,11 +15,6 @@
     --ease-soft: cubic-bezier(0.45, 0, 0.25, 1);
 }
 
-/* where the lantern sits on each link card. Not inherited, so moving the
-   light only restyles the card itself, not everything inside it. */
-@property --lx { syntax: '<length>'; inherits: false; initial-value: -400px; }
-@property --ly { syntax: '<length>'; inherits: false; initial-value: -400px; }
-
 ::selection { background: rgb(var(--moon)); color: #06101f; }
 
 /* Performance rule for this page: anything big only animates
@@ -428,32 +423,28 @@ body {
     border-radius: 18px;
     color: var(--ink);
     text-decoration: none;
-    /* the top layer is your lantern catching the glass; the script moves --lx/--ly */
-    background:
-        radial-gradient(230px circle at var(--lx, -400px) var(--ly, -400px), rgba(var(--moon), 0.13), transparent 70%),
-        linear-gradient(180deg, rgba(22, 34, 62, 0.70), rgba(8, 14, 29, 0.74));
+    isolation: isolate;
+    background: linear-gradient(180deg, rgba(22, 34, 62, 0.70), rgba(8, 14, 29, 0.74));
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     transition: transform 0.35s var(--ease-out);
 }
 
-/* light catching the rim */
+/* gradient that floods the whole button and keeps flowing while you're on it */
 .link-card::before {
-    --lx: inherit;
-    --ly: inherit;
     content: '';
     position: absolute;
-    inset: -1px;
-    padding: 1px;
+    inset: 0;
+    z-index: -1; /* above the glass, under the icon and text */
     border-radius: inherit;
-    background: radial-gradient(170px circle at var(--lx, -400px) var(--ly, -400px), rgba(215, 232, 255, 0.85), transparent 70%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-    opacity: 0; /* only drawn on the card you're pointing at */
+    background: linear-gradient(100deg, var(--g1), var(--g2), var(--g3), var(--g2), var(--g1));
+    background-size: 300% 100%;
+    opacity: 0;
+    transition: opacity 0.55s var(--ease-soft);
+    animation: flow 3.5s linear infinite paused;
 }
-.link-card:hover::before { opacity: 1; }
+.link-card:hover::before,
+.link-card:focus-visible::before { opacity: 1; animation-play-state: running; }
+@keyframes flow { to { background-position: -150% 0; } }
 
 /* brand colour glow on hover: painted once, only faded in and out */
 .link-card::after {
@@ -519,6 +510,24 @@ body {
 .tiktok .link-icon i { text-shadow: -1.5px -1px 0 #25f4ee, 1.5px 1px 0 #fe2c55; }
 .kick .link-icon { color: #06130a; font-size: 1.3rem; }
 .x-twitter .link-icon { border: 1px solid rgba(255, 255, 255, 0.18); }
+
+/* while filled: the icon sits on dark glass and the text turns bright white */
+.link-text { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55); }
+.link-handle { transition: color 0.4s; }
+.link-card:hover .link-handle,
+.link-card:focus-visible .link-handle { color: #fff; }
+.link-card:hover .link-icon,
+.link-card:focus-visible .link-icon { background: rgba(4, 6, 12, 0.62); color: #fff; }
+
+/* each button's three colours, kept deep enough for white text */
+.tiktok    { --g1: #0b7f7c; --g2: #191923; --g3: #c81c45; }
+.instagram { --g1: #b9540f; --g2: #c42369; --g3: #5b3bc0; }
+.youtube   { --g1: #e3002b; --g2: #8d0018; --g3: #d9361f; }
+.facebook  { --g1: #1672e8; --g2: #0b3f94; --g3: #0f7fb8; }
+.twitch    { --g1: #8a3ffc; --g2: #47189c; --g3: #b0339f; }
+.kick      { --g1: #23900c; --g2: #0b4307; --g3: #157a45; }
+.x-twitter { --g1: #4a5264; --g2: #0a0c11; --g3: #2b3346; }
+.discord   { --g1: #5865f2; --g2: #2c338f; --g3: #7a46c9; }
 
 /* cards rise one after another */
 #main-content:not(.animate-in) .link-card { opacity: 0; }
@@ -625,6 +634,7 @@ body {
     #intro-screen.play .intro-en::before { animation: none; transform: none; }
     .animate-in .profile-img { animation: fadeIn 0.8s ease both; }
     #main-content.animate-in .link-card { animation: fadeIn 0.6s ease backwards; }
+    .link-card::before { animation: none; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
 }

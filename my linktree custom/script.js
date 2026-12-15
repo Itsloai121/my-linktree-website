@@ -192,19 +192,6 @@ document.addEventListener("DOMContentLoaded", () => {
         orb.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`;
     });
 
-    // the light catches the glass of the card you're on (only that one, to stay smooth)
-    document.querySelectorAll(".link-card").forEach((card) => {
-        card.addEventListener("pointermove", (e) => {
-            const box = card.getBoundingClientRect();
-            card.style.setProperty("--lx", `${Math.round(e.clientX - box.left)}px`);
-            card.style.setProperty("--ly", `${Math.round(e.clientY - box.top)}px`);
-        }, { passive: true });
-        card.addEventListener("pointerleave", () => {
-            card.style.removeProperty("--lx");
-            card.style.removeProperty("--ly");
-        });
-    });
-
     // ===== THE TITLE: one span per character so each can drift in on its own =====
     const title = document.querySelector(".intro-jp");
     const characters = [...title.textContent.trim()];

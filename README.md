@@ -24,12 +24,13 @@ Profiles let you share very few links, and most link pages look the same.
 
 One page with every link, that feels like a place. The forest is dark, and your cursor is the lantern that lights the way.
 
-![The links screen with audio waves and the cursor light](assets/screenshot-links.jpg)
+![The links screen with audio waves and a highlighted button](assets/screenshot-links.jpg)
 
 | What you get | Why it helps |
 |---|---|
 | An entry screen with a sound hint | Visitors know what to press and that music will play |
 | Eight link cards | TikTok, Instagram, YouTube, Facebook, Twitch, Kick, X and Discord in one place |
+| A colour that flows through the button you point at | Each link feels alive, and its name stays readable |
 | A lantern that follows the cursor or your finger | The page reacts to the visitor |
 | Sound waves that move with the music | You can see the beat |
 | Volume slider and mute button | The visitor stays in control |
